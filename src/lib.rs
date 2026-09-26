@@ -8,13 +8,17 @@ pub mod utils;
 #[cfg(feature = "fs25")]
 mod vehicles;
 
+#[cfg(feature = "fs25")]
+pub use {
+  economy::*,
+  vehicles::*
+};
+
 pub use {
   careersavegame::*,
-  economy::*,
   environment::*,
   farms::*,
-  stats::*,
-  vehicles::*
+  stats::*
 };
 
 use {
