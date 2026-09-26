@@ -28,6 +28,12 @@ use {
   }
 };
 
+/// Data kind to handle incoming data for your own HTTP client
+pub enum DataKind {
+  Dss(DssData),
+  Csg(CareerSavegame)
+}
+
 /// This is only effective on DSS field in [Endpoint] struct
 #[derive(Debug, Clone, Copy)]
 pub enum Format {

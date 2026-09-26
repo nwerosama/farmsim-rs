@@ -32,9 +32,7 @@ pub fn fmt_uptime(uptime: i32) -> String {
 /// Formats the uptime into "2 h 36 m", without quotes
 ///
 /// This function delegates to [`fmt_uptime`] internally
-pub fn fmt_uptime_ms(uptime: f32) -> String {
-  fmt_uptime(uptime as i32 / 60_000)
-}
+pub fn fmt_uptime_ms(uptime: f32) -> String { fmt_uptime(uptime as i32 / 60_000) }
 
 /// Converts the 'Growth Mode' integer to friendly name, e.g `Yes` when setting
 /// is on `1` in API

@@ -22,7 +22,7 @@ where
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CareerSavegame {
   #[serde(skip_serializing_if = "Option::is_none")]
-  pub settings: Option<Settings>,
+  pub settings: Option<Box<Settings>>,
   #[serde(skip_serializing_if = "Option::is_none")]
   pub map: Option<Map>,
   #[serde(skip_serializing_if = "Option::is_none", rename = "introductionHelp")]
@@ -30,7 +30,7 @@ pub struct CareerSavegame {
   #[serde(skip_serializing_if = "Option::is_none")]
   pub statistics: Option<CsgStatistics>,
   #[serde(skip_serializing_if = "Option::is_none", rename = "mapsSplitShapeFileIds")]
-  pub maps_split_shape_file_ids: Option<MapsSplitShapeFileIds>,
+  pub maps_split_shape_file_ids: Option<Box<MapsSplitShapeFileIds>>,
   #[serde(skip_serializing_if = "Option::is_none", rename = "slotSystem")]
   pub slot_system: Option<SlotSystem>,
   #[cfg(feature = "fs25")]

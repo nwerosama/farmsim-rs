@@ -28,11 +28,11 @@ where
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DssData {
   #[serde(skip_serializing_if = "Option::is_none")]
-  pub server:        Option<Server>,
+  pub server:        Option<Box<Server>>,
   #[serde(skip_serializing_if = "Option::is_none")]
-  pub slots:         Option<Slots>,
+  pub slots:         Option<Box<Slots>>,
   #[serde(default)]
-  pub vehicles:      Vec<Vehicle>,
+  pub vehicles:      Vec<Box<Vehicle>>,
   #[serde(deserialize_with = "serde_mods", default)]
   pub mods:          Vec<Mod>,
   #[serde(default)]
@@ -42,7 +42,7 @@ pub struct DssData {
   pub configuration: Option<Configuration>,
   /// Only present if `&idcode=` is passed to the URL
   #[serde(skip_serializing_if = "Option::is_none")]
-  pub statistics:    Option<DssStatistics>
+  pub statistics:    Option<Box<DssStatistics>>
 }
 
 impl Validation for DssData {
