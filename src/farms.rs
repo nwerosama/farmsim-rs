@@ -21,7 +21,8 @@ pub struct Farm {
   pub loan:       f32,
   #[serde(rename = "@money")]
   pub money:      f32,
-  pub players:    Players,
+  #[serde(skip_serializing_if = "Option::is_none")]
+  pub players:    Option<Players>,
   pub statistics: FarmStatistics,
   pub finances:   Finances
 }
