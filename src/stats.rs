@@ -1,4 +1,5 @@
 use {
+  std::fmt::Write,
   super::{
     DssMod,
     Mod,
@@ -25,6 +26,37 @@ where
   Ok(mods.into_iter().map(Mod::DssFormat).collect())
 }
 
+fn sanitise_json(data: &str) -> String {
+  let mut out = String::with_capacity(data.len());
+  let mut in_string = false;
+  let mut escaped = false;
+
+  for ch in data.chars() {
+    if escaped {
+      out.push(ch);
+      escaped = false;
+      continue;
+    }
+
+    match ch {
+      '"' => {
+        in_string = !in_string;
+        out.push(ch);
+      },
+      '\\' if in_string => {
+        escaped = true;
+        out.push(ch);
+      },
+      '\u{0000}'..='\u{001F}' if in_string => {
+        let _ = write!(out, "\\u{:04x}", ch as u32);
+      },
+      _ => out.push(ch)
+    }
+  }
+
+  out
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DssData {
   #[serde(skip_serializing_if = "Option::is_none")]
@@ -43,6 +75,16 @@ pub struct DssData {
   /// Only present if `&idcode=` is passed to the URL
   #[serde(skip_serializing_if = "Option::is_none")]
   pub statistics:    Option<Box<DssStatistics>>
+}
+
+impl DssData {
+  pub fn from_json(data: &str) -> serde_json::Result<Self> {
+    match serde_json::from_str(data) {
+      Ok(v) => Ok(v),
+      Err(e) if e.is_syntax() => serde_json::from_str(&sanitise_json(data)),
+      Err(e) => Err(e)
+    }
+  }
 }
 
 impl Validation for DssData {
