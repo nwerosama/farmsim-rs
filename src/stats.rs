@@ -1,5 +1,4 @@
 use {
-  std::fmt::Write,
   super::{
     DssMod,
     Mod,
@@ -11,9 +10,12 @@ use {
     Serialize
   },
   serde_json::Value,
-  std::num::{
-    NonZeroI8,
-    NonZeroUsize
+  std::{
+    fmt::Write,
+    num::{
+      NonZeroI8,
+      NonZeroUsize
+    }
   }
 };
 
