@@ -1,4 +1,5 @@
 mod careersavegame;
+mod dedicated_server;
 #[cfg(feature = "fs25")]
 mod economy;
 mod environment;
@@ -16,6 +17,7 @@ pub use {
 
 pub use {
   careersavegame::*,
+  dedicated_server::*,
   environment::*,
   farms::*,
   stats::*

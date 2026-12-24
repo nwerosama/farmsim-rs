@@ -116,6 +116,10 @@ pub struct Server {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Slots {
+  /// See [`DedicatedServerSettings::max_player`] for more detailed description
+  /// of this field.
+  ///
+  /// [`DedicatedServerSettings::max_player`]: crate::dedicated_server::DedicatedServerSettings::max_player
   pub capacity: i8,
   pub used:     i8,
   pub players:  Vec<DssPlayer>
@@ -184,9 +188,9 @@ pub struct Farmland {
   #[serde(skip_serializing_if = "Option::is_none")]
   pub name:  Option<String>,
   #[serde(skip_serializing_if = "Option::is_none")]
-  pub id:    Option<i8>,
+  pub id:    Option<u8>,
   #[serde(skip_serializing_if = "Option::is_none")]
-  pub owner: Option<i8>,
+  pub owner: Option<u8>,
   #[serde(skip_serializing_if = "Option::is_none")]
   pub area:  Option<f32>,
   #[serde(skip_serializing_if = "Option::is_none")]
@@ -218,6 +222,11 @@ pub struct Configuration {
   /// Server's UDP port, e.g. `10823`
   pub port:                NonZeroUsize,
   /// Player capacity, e.g. `8`
+  ///
+  /// See [`DedicatedServerSettings::max_player`] for more detailed description
+  /// of this field.
+  ///
+  /// [`DedicatedServerSettings::max_player`]: crate::dedicated_server::DedicatedServerSettings::max_player
   pub slots:               NonZeroI8,
   /// Savegame's economic difficulty level, e.g. `2`
   pub difficulty:          NonZeroI8,
